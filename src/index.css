@@ -1,0 +1,99 @@
+/* Fonts: exact @font-face rules captured from the reference (Instrument Serif v5, Inter v20, Inter Tight v9, JetBrains Mono v24) */
+@import './fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Reference design tokens (values taken from the reference bundle) ===== */
+:root {
+  --nx-ink: #15151b;
+  --nx-ink-2: #1a1a22;
+  --nx-muted: #777783;
+  --nx-black: #0a0a0f;
+  --nx-page: #f7f7f9;
+  --nx-soft: #f4f4f7;
+  --nx-line: #e8e8ee;
+  --nx-purple: #7557f6;
+  --nx-lavender: #b5a4ff;
+  --nx-orange: #f6a855;
+  --nx-green: #16a34a;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+  body { background: var(--nx-page); color: var(--nx-ink); font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+  ::selection { background: var(--nx-purple); color: #fff; }
+  :focus-visible { outline: 2px solid var(--nx-purple); outline-offset: 3px; }
+  /* Italic accent words inside display headings (ct() turns *word* into <em>) */
+  .display em, .section-title em, .font-display em, h1 em, h2 em, h3 em, blockquote em {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .display { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 600; letter-spacing: -0.04em; line-height: 0.95; }
+  .section-title { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 600; letter-spacing: -0.04em; line-height: 1; font-size: clamp(2.5rem, 5.2vw, 4.75rem); color: var(--nx-ink); }
+  .catalogue-heading { font-family: 'Inter Tight', 'Inter', sans-serif; letter-spacing: -0.035em; }
+  .mono-label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: 0.14em; text-transform: uppercase; }
+  .editorial-kicker { display: inline-flex; align-items: center; gap: 0.75rem; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--nx-purple); }
+  .editorial-kicker::before { content: ''; width: 1.5rem; height: 1px; background: currentColor; }
+  .link-underline { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.5s var(--ease-out), color 0.2s; padding-bottom: 1px; }
+  .link-underline:hover { background-size: 100% 1px; }
+  .surface-panel { background: #fff; border: 1px solid var(--nx-line); box-shadow: 0 1px 2px rgba(21, 21, 27, 0.04), 0 8px 24px -16px rgba(21, 21, 27, 0.12); }
+  .grain { position: relative; isolation: isolate; }
+  .grain::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.06; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  /* Form/button primitives used by the inner pages (btn-primary, btn-secondary, input-field).
+     Their CSS lives in the reference stylesheet that was not provided; values follow the
+     inline button styles those same pages use (purple #7557F6 → #6344e8, rounded-xl, #E8E8EE borders). */
+  .btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 0.75rem 1.5rem; border-radius: 0.75rem; background: var(--nx-purple); color: #fff; font-size: 0.875rem; font-weight: 700; box-shadow: 0 10px 15px -3px rgba(117, 87, 246, 0.3); transition: background-color 0.2s; }
+  .btn-primary:hover { background: #6344e8; }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 0.75rem 1.5rem; border-radius: 0.75rem; background: #fff; color: var(--nx-ink-2); border: 1px solid var(--nx-line); font-size: 0.875rem; font-weight: 600; transition: background-color 0.2s; }
+  .btn-secondary:hover { background: var(--nx-page); }
+  .input-field { width: 100%; padding: 0.625rem 0.875rem; border-radius: 0.75rem; background: #fff; border: 1px solid var(--nx-line); font-size: 0.875rem; color: var(--nx-ink-2); transition: box-shadow 0.2s, border-color 0.2s; }
+  .input-field:focus { outline: none; border-color: rgba(117, 87, 246, 0.5); box-shadow: 0 0 0 3px rgba(117, 87, 246, 0.15); }
+  .animate-spin-slow { animation: spin 6s linear infinite; }
+  .dot-field { background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px); background-size: 26px 26px; }
+  .text-outline { color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22); }
+  .text-outline-dark { color: transparent; -webkit-text-stroke: 1px #c4c6cc; transition: color 0.5s var(--ease-out), -webkit-text-stroke-color 0.5s var(--ease-out); }
+  .group:hover .text-outline-dark { -webkit-text-stroke-color: var(--nx-ink); }
+  .mg-marquee { display: flex; width: max-content; animation: mg-marquee 40s linear infinite; }
+  .mg-marquee-slow { animation-duration: 60s; }
+  .mg-marquee-rev { animation-direction: reverse; }
+  .conic-border { position: relative; padding: 1px;
+    background: conic-gradient(from var(--nx-angle, 0deg), rgba(117, 87, 246, 0.9), rgba(181, 164, 255, 0.25), rgba(246, 168, 85, 0.8), rgba(117, 87, 246, 0.9));
+    animation: nx-spin 8s linear infinite; }
+  .shimmer { background: linear-gradient(90deg, #efeff3 0%, #f7f7fa 40%, #efeff3 80%); background-size: 200% 100%; animation: nx-shimmer 1.4s ease-in-out infinite; }
+  .tilt-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: soft-light; transition: opacity 0.4s var(--ease-out); }
+  .nx-scroll-cue { animation: nx-scroll-cue 1.8s var(--ease-out) infinite; }
+  .nx-cursor-dot, .nx-cursor-ring { position: fixed; top: 0; left: 0; z-index: 10001; pointer-events: none; border-radius: 9999px; transition: opacity 0.3s; }
+  .nx-cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff; mix-blend-mode: difference; }
+  .nx-cursor-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1px solid rgba(255, 255, 255, 0.9); mix-blend-mode: difference; display: flex; align-items: center; justify-content: center;
+    transition: width 0.35s var(--ease-out), height 0.35s var(--ease-out), margin 0.35s var(--ease-out), background-color 0.35s, border-color 0.35s, opacity 0.3s; }
+  .nx-cursor-ring.is-hover { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+  .nx-cursor-ring.is-label { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--nx-purple); border-color: var(--nx-purple); mix-blend-mode: normal; }
+  .nx-cursor-label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; opacity: 0; transition: opacity 0.2s; }
+  .nx-cursor-ring.is-label .nx-cursor-label { opacity: 1; }
+  .nx-cursor-hidden { opacity: 0 !important; }
+}
+
+@property --nx-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes nx-spin { to { --nx-angle: 360deg; } }
+@keyframes mg-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes nx-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes nx-scroll-cue { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-marquee, .conic-border, .nx-scroll-cue, .shimmer { animation: none !important; }
+}
