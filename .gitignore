@@ -24,3 +24,6 @@ Thumbs.db
 
 # Reference bundles from teammate (kept local, not published)
 texts/
+
+.vercel
+.env*
