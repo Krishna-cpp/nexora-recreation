@@ -1,11 +1,11 @@
 // Global chrome + animation primitives, ported from texts/publicapp.txt 2005–3000:
-// ProgressBar (Qs), SmoothScroll (ia, Lenis lerp 0.1), Cursor (la), Intro (ca),
+// ProgressBar (Qs), SmoothScroll (ia, Lenis lerp 0.1), Cursor (la),
 // WordReveal (ct), FadeUp (Be), Tilt (Bt), Magnetic ($t), CountUp (da), PageTransition (xa).
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { AnimatePresence, animate, motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
+import { animate, motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import Lenis from 'lenis'
-import { EASE, EASE_IN_OUT } from './shared'
+import { EASE } from './shared'
 
 export function ProgressBar() {
   const { scrollYProgress } = useScroll()
@@ -109,68 +109,6 @@ export function Cursor() {
       </div>
       <div ref={dotRef} className="nx-cursor-dot nx-cursor-hidden" aria-hidden="true" />
     </>
-  )
-}
-
-const INTRO_KEY = 'nexora_intro_seen'
-const shouldShowIntro = () => {
-  try {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : !sessionStorage.getItem(INTRO_KEY)
-  } catch {
-    return false
-  }
-}
-
-export function Intro() {
-  const [show, setShow] = useState(shouldShowIntro)
-  const [pct, setPct] = useState(0)
-  useEffect(() => {
-    if (!show) return
-    try {
-      sessionStorage.setItem(INTRO_KEY, '1')
-    } catch {
-      /* ignore */
-    }
-    const start = performance.now()
-    const dur = 1400
-    let raf = 0
-    const tick = (now) => {
-      const t = Math.min(1, (now - start) / dur)
-      setPct(Math.round((1 - Math.pow(1 - t, 3)) * 100))
-      if (t < 1) raf = requestAnimationFrame(tick)
-      else setTimeout(() => setShow(false), 250)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [show])
-  return (
-    <AnimatePresence>
-      {show && (
-        <motion.div
-          className="fixed inset-0 z-[10000] bg-[#0A0A0F] text-white flex flex-col justify-between p-6 md:p-10 overflow-hidden"
-          initial={{ clipPath: 'inset(0 0 0% 0)' }}
-          exit={{ clipPath: 'inset(0 0 100% 0)' }}
-          transition={{ duration: 0.9, ease: EASE_IN_OUT }}
-          aria-hidden="true"
-        >
-          <div className="flex justify-between mono-label text-white/40">
-            <span>Nexora / Electronics</span>
-            <span>Est. Bengaluru</span>
-          </div>
-          <div className="overflow-hidden">
-            <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ duration: 0.9, ease: EASE_IN_OUT, delay: 0.1 }} className="display text-[18vw] md:text-[14vw] leading-[.8]">
-              NEXORA<span className="text-[#7557F6]">.</span>
-            </motion.div>
-          </div>
-          <div className="flex items-end justify-between">
-            <div className="w-40 md:w-64 h-px bg-white/15 overflow-hidden">
-              <div className="h-full bg-[#7557F6] origin-left" style={{ transform: `scaleX(${pct / 100})` }} />
-            </div>
-            <span className="display text-6xl md:text-8xl tabular-nums">{pct.toString().padStart(3, '0')}</span>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
   )
 }
 

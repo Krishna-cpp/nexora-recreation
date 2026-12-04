@@ -324,3 +324,5 @@
   5. Server-side rules (pricing: free standard ≥ ₹5,000 else ₹199, express ₹299, GST 18%; PC compatibility; refunds) are the simplest rules matching the UI copy. Promo end date unknown → bundle fallback (next Sunday 23:59:59). Demo account `arjun@example.com / User@123` (from the login page); its display name "Arjun Sharma" is assumed.
   6. `imageFallback` chunk not provided → neutral grey placeholder on image error.
 - **Verified:** `vite build` clean; screenshots of home (hero ring, departments, promo), product, PC builder; end-to-end sign-in → add to cart → NEXORA10 → 4-step checkout → `/orders/NX…` with 0 console errors.
+
+- **Intro preloader removed** (user request): `Intro` (`ca`) dropped from `Layout` and deleted from `nx/fx.jsx`; the site opens straight on the hero.
